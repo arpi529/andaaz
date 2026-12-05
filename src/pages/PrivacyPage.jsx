@@ -1,12 +1,17 @@
 import { navigate } from '../router';
-import { ROUTES, TEXT } from '../constants';
+import { ROUTES } from '../constants';
+import { useLanguage } from '../context/LanguageContext';
+import AppHeader from '../components/AppHeader';
 
 export default function PrivacyPage() {
+  const { t } = useLanguage();
+
   return (
-    <main className="page page--centered">
-      <section className="privacy-card">
-        <h1>{TEXT.privacyTitle}</h1>
-        <p>{TEXT.privacyText}</p>
+    <div className="page privacy-page">
+      <AppHeader />
+      <main className="privacy-card">
+        <h1>{t.privacyTitle}</h1>
+        <p>{t.privacyText}</p>
         <a
           className="secondary-button"
           href="/"
@@ -14,8 +19,8 @@ export default function PrivacyPage() {
             event.preventDefault();
             navigate(ROUTES.home);
           }}
-        >{TEXT.appName}</a>
-      </section>
-    </main>
+        >{t.appName}</a>
+      </main>
+    </div>
   );
 }

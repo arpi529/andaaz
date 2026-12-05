@@ -2,21 +2,32 @@ import { useEffect } from 'react';
 import { ROUTES } from '../constants';
 
 const DESCRIPTIONS = {
-  [ROUTES.home]: 'फसल और मिट्टी की फोटो से मौसम के अनुसार सरल हिंदी कृषि सलाह पाएँ।',
-  [ROUTES.dashboard]: 'फसल या मिट्टी की फोटो चुनकर विशेषज्ञ हिंदी सलाह पाएँ।',
-  [ROUTES.report]: 'मौसम सहित फसल सलाह रिपोर्ट।',
-  [ROUTES.privacy]: 'Farm Lens में पहचान और फोटो के उपयोग की गोपनीयता जानकारी।'
+  en: {
+    [ROUTES.home]: 'Get simple crop and soil advice based on photos and local weather.',
+    [ROUTES.dashboard]: 'Choose a crop or soil photo to get farming advice.',
+    [ROUTES.report]: 'Your crop advice report with local weather.',
+    [ROUTES.privacy]: 'Privacy information about photos and data in Farm Lens.'
+  },
+  hi: {
+    [ROUTES.home]: 'फसल और मिट्टी की फोटो से मौसम के अनुसार सरल हिंदी कृषि सलाह पाएँ।',
+    [ROUTES.dashboard]: 'फसल या मिट्टी की फोटो चुनकर विशेषज्ञ हिंदी सलाह पाएँ।',
+    [ROUTES.report]: 'मौसम सहित फसल सलाह रिपोर्ट।',
+    [ROUTES.privacy]: 'Farm Lens में पहचान और फोटो के उपयोग की गोपनीयता जानकारी।'
+  }
 };
 
-export function usePageMeta(path) {
+export function usePageMeta(path, language) {
   useEffect(() => {
     const indexable = path === ROUTES.home || path === ROUTES.privacy;
-    const description = DESCRIPTIONS[path] || 'Farm Lens कृषि सलाह';
-    document.title = path === ROUTES.privacy ? 'गोपनीयता - Farm Lens' : 'Farm Lens';
+    const description = DESCRIPTIONS[language][path] || 'Farm Lens farming advice';
+    document.documentElement.lang = language;
+    document.title = path === ROUTES.privacy
+      ? `${language === 'hi' ? 'गोपनीयता' : 'Privacy'} - Farm Lens`
+      : 'Farm Lens';
     updateDescription(description);
     updateCanonical(path);
     updateRobots(indexable);
-  }, [path]);
+  }, [path, language]);
 }
 
 function updateDescription(description) {

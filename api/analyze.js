@@ -1,4 +1,8 @@
-const ANALYSIS_PROMPT = 'You are an agriculture expert advising Indian farmers. Identify the crop, growth stage, soil condition and any disease, pest or nutrient problem from the photos. Weather data in JSON follows. Reply only in simple Hindi, plain text, no markdown or symbols, using these numbered sections: 1. समस्या 2. फसल के लिए आदर्श स्थितियाँ 3. खाद और सिंचाई 4. उपचार और छिड़काव का समय. Suggest neem-based or other integrated pest management first. Mention chemical pesticides only if CIBRC-registered in India and tell the farmer to follow the label dose and waiting period. Do not advise spraying if rain is forecast within 24 hours. If unsure, say so and advise visiting the nearest Krishi Vigyan Kendra.';
+const LANGUAGE_INSTRUCTIONS = {
+  en: 'Reply only in clear, simple English, plain text with no markdown. Use these numbered sections: 1. Problem 2. Ideal crop conditions 3. Fertilizer and irrigation 4. Treatment and spraying time.',
+  hi: 'Reply only in simple Hindi, plain text, no markdown or symbols, using these numbered sections: 1. समस्या 2. फसल के लिए आदर्श स्थितियाँ 3. खाद और सिंचाई 4. उपचार और छिड़काव का समय.'
+};
+const SHARED_ANALYSIS_INSTRUCTIONS = 'You are an agriculture expert advising Indian farmers. Identify the crop, growth stage, soil condition and any disease, pest or nutrient problem from the photos. Suggest neem-based or other integrated pest management first. Mention chemical pesticides only if CIBRC-registered in India and tell the farmer to follow the label dose and waiting period. Do not advise spraying if rain is forecast within 24 hours. If unsure, say so and advise visiting the nearest Krishi Vigyan Kendra.';
 const MAX_IMAGE_BASE64_LENGTH = 2 * 1024 * 1024;
 const MAX_WEATHER_JSON_LENGTH = 10000;
 const BASE64_PATTERN = /^[A-Za-z0-9+/]+={0,2}$/;
@@ -9,7 +13,10 @@ export default async function handler(request, response) {
     return response.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { crop, soil, weather } = request.body || {};
+  const { crop, soil, weather, language = 'en' } = request.body || {};
+  if (language !== 'en' && language !== 'hi') {
+    return response.status(400).json({ error: 'Invalid language' });
+  }
   if (!isValidImage(crop) || !isValidImage(soil)) {
     return response.status(400).json({ error: 'Invalid photo' });
   }
@@ -38,7 +45,10 @@ export default async function handler(request, response) {
       messages: [{
         role: 'user',
         content: [
-          { type: 'text', text: `${ANALYSIS_PROMPT}\nWeather data: ${weatherJson}` },
+          {
+            type: 'text',
+            text: `${SHARED_ANALYSIS_INSTRUCTIONS} ${LANGUAGE_INSTRUCTIONS[language]}\nWeather data: ${weatherJson}`
+          },
           ...imageParts
         ]
       }]

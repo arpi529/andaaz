@@ -9,16 +9,19 @@ export default function handler(request, response) {
     return response.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { text } = request.body || {};
+  const { text, language = 'en' } = request.body || {};
   if (typeof text !== 'string' || !text.trim()) {
     return response.status(400).json({ error: 'Speech text required' });
+  }
+  if (language !== 'en' && language !== 'hi') {
+    return response.status(400).json({ error: 'Invalid language' });
   }
   if (text.length > MAX_SPEECH_TEXT_LENGTH) {
     return response.status(413).json({ error: 'Speech text too long' });
   }
 
   const speechText = chunkText(text);
-  const audioStream = new Gtts(speechText, 'hi').stream();
+  const audioStream = new Gtts(speechText, language).stream();
   response.setHeader('Content-Type', 'audio/mpeg');
   response.setHeader('Cache-Control', 'no-store');
   audioStream.on('error', () => {

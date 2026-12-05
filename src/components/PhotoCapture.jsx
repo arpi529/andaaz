@@ -1,7 +1,9 @@
 import { readImage, resizeImage } from '../lib/image';
-import { TEXT } from '../constants';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function PhotoCapture({ step, title, photo, onCapture }) {
+  const { t } = useLanguage();
+
   const capturePhoto = async (event) => {
     const input = event.currentTarget;
     const file = input.files?.[0];
@@ -27,22 +29,22 @@ export default function PhotoCapture({ step, title, photo, onCapture }) {
           <img src={photo.preview} alt={title} width="480" height="360" />
           <div className="photo-actions">
             <label className="retake-button">
-              {TEXT.retake}
+              {t.retake}
               <input
                 type="file"
                 accept="image/*"
                 capture="environment"
                 onChange={capturePhoto}
-                aria-label={`${title} - ${TEXT.retake}`}
+                aria-label={`${title} - ${t.retake}`}
               />
             </label>
             <label className="upload-button">
-              {TEXT.choosePhoto}
+              {t.choosePhoto}
               <input
                 type="file"
                 accept="image/*"
                 onChange={capturePhoto}
-                aria-label={`${title} - ${TEXT.choosePhoto}`}
+                aria-label={`${title} - ${t.choosePhoto}`}
               />
             </label>
           </div>
@@ -56,14 +58,14 @@ export default function PhotoCapture({ step, title, photo, onCapture }) {
                 <circle cx="12" cy="12.5" r="3.2" stroke="currentColor" strokeWidth="1.7" />
               </svg>
             </span>
-            <span className="capture-button-title">{TEXT.capturePhoto}</span>
-            <span className="capture-hint">{TEXT.captureHint}</span>
+            <span className="capture-button-title">{t.capturePhoto}</span>
+            <span className="capture-hint">{t.captureHint}</span>
             <input
               type="file"
               accept="image/*"
               capture="environment"
               onChange={capturePhoto}
-              aria-label={`${title} - ${TEXT.capturePhoto}`}
+              aria-label={`${title} - ${t.capturePhoto}`}
             />
           </label>
           <label className="upload-button">
@@ -72,12 +74,12 @@ export default function PhotoCapture({ step, title, photo, onCapture }) {
               <circle cx="9" cy="9" r="1.5" stroke="currentColor" strokeWidth="1.6" />
               <path d="m5 17 4.5-4 3 2 2.5-2 4 4" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
             </svg>
-            {TEXT.choosePhoto}
+            {t.choosePhoto}
             <input
               type="file"
               accept="image/*"
               onChange={capturePhoto}
-              aria-label={`${title} - ${TEXT.choosePhoto}`}
+              aria-label={`${title} - ${t.choosePhoto}`}
             />
           </label>
         </div>

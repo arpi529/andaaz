@@ -7,12 +7,14 @@ export function ScanProvider({ children }) {
   const [soil, setSoil] = useState(null);
   const [weather, setWeather] = useState(null);
   const [report, setReport] = useState('');
+  const [reportLanguage, setReportLanguage] = useState('en');
 
   const clearPhotosAndReport = () => {
     setCrop(null);
     setSoil(null);
     setWeather(null);
     setReport('');
+    setReportLanguage('en');
   };
 
   const value = {
@@ -24,6 +26,8 @@ export function ScanProvider({ children }) {
     setWeather,
     report,
     setReport,
+    reportLanguage,
+    setReportLanguage,
     clearPhotosAndReport
   };
 
