@@ -1,5 +1,5 @@
 # Farm Lens
-
+https://andaaz-pi.vercel.app/
 ## Setup
 
 1. Create a Groq API key.
