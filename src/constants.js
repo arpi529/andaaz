@@ -1,0 +1,67 @@
+export const ROUTES = {
+  home: '/',
+  dashboard: '/dashboard',
+  report: '/report',
+  privacy: '/privacy'
+};
+
+export const IMAGE_SIZE = 1024;
+export const JPEG_QUALITY = 0.8;
+export const FORECAST_DAYS = 3;
+export const WEATHER_TIMEZONE = 'Asia/Kolkata';
+
+export const TEXT = {
+  appName: 'Farm Lens',
+  appDescription: 'फसल और मिट्टी की फोटो से मौसम के अनुसार सरल हिंदी सलाह पाएँ',
+  dashboardEyebrow: 'सरल खेती • बेहतर निर्णय',
+  dashboardHeadline: 'फसल की सेहत समझें,',
+  dashboardHeadlineAccent: 'सही सलाह पाएँ',
+  dashboardDescription: 'फसल या मिट्टी की एक साफ़ फोटो लें। मौसम के अनुसार आसान हिंदी में सलाह पाएँ।',
+  capturePhoto: 'कैमरा से फोटो लें',
+  captureHint: 'कैमरा खोलने के लिए टैप करें',
+  choosePhoto: 'गैलरी से चुनें',
+  photoRequirement: 'फसल या मिट्टी में से कम-से-कम एक फोटो चुनें।',
+  workflowPhoto: 'फोटो लें',
+  workflowWeather: 'मौसम जानें',
+  workflowAdvice: 'सलाह पाएँ',
+  firstNameFallback: 'किसान',
+  cropTitle: 'फसल की फोटो',
+  soilTitle: 'मिट्टी की फोटो',
+  retake: 'दोबारा खींचें',
+  proceed: 'आगे बढ़ें',
+  locationLoading: 'आपकी जगह ली जा रही है',
+  weatherLoading: 'मौसम की जानकारी ली जा रही है',
+  resizeLoading: 'फोटो तैयार की जा रही है',
+  apiLoading: 'विशेषज्ञ सलाह बनाई जा रही है',
+  locationError: 'जगह की अनुमति नहीं मिली। कृपया अनुमति देकर फिर कोशिश करें।',
+  weatherError: 'मौसम की जानकारी नहीं मिली। कृपया फिर कोशिश करें।',
+  imageError: 'फोटो पढ़ी नहीं जा सकी। कृपया दूसरी फोटो चुनें।',
+  apiError: 'सलाह नहीं बन सकी। कृपया फिर कोशिश करें।',
+  retry: 'फिर कोशिश करें',
+  reportTitle: 'फसल सलाह रिपोर्ट',
+  reportKicker: 'आपकी खेती के लिए',
+  reportBodyHeading: 'आपकी फसल के लिए सलाह',
+  reportDate: 'तारीख',
+  temperature: 'तापमान',
+  humidity: 'नमी',
+  rain: 'बारिश',
+  safety: 'सुरक्षा: छिड़काव करते समय दस्ताने और मास्क पहनें। पशुओं और पानी के स्रोतों से दूरी रखें।',
+  savePdf: 'PDF सहेजें',
+  audioTitle: 'ऑडियो नोट',
+  audioDescription: 'रिपोर्ट को हिंदी में सुनें',
+  play: 'चलाएँ',
+  pause: 'रोकें',
+  stop: 'बंद करें',
+  audioPreparing: 'ऑडियो तैयार हो रहा है',
+  audioGenerateError: 'ऑडियो तैयार नहीं हो सका। कृपया फिर कोशिश करें।',
+  audioPlayError: 'ऑडियो नहीं चल सका। कृपया फिर कोशिश करें।',
+  audioReady: 'ऑडियो तैयार है। चलाने के लिए फिर से दबाएँ।',
+  audioPlaying: 'ऑडियो चल रहा है',
+  audioPaused: 'ऑडियो रुका है',
+  newCheck: 'नई जाँच',
+  privacy: 'गोपनीयता',
+  privacyTitle: 'गोपनीयता',
+  privacyText: 'ऐप आपकी फोटो और रिपोर्ट स्थायी रूप से नहीं सहेजता। विश्लेषण के लिए फोटो Groq को, ऑडियो के लिए रिपोर्ट Google Translate TTS को और मौसम पाने के लिए आपका स्थान Open-Meteo को भेजा जाता है।',
+  unknownRoute: 'पृष्ठ नहीं मिला',
+  backHome: 'मुख्य पृष्ठ'
+};
